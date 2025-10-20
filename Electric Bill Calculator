@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Electric Bill Calculator</title>
+  </head>
+  <body>
+    <h1>Electric Bill Calculator</h1>
+
+    <form onsubmit="event.preventDefault(); calculateBill();">
+      <p>
+        Power consumption (kWh):
+        <input id="p" type="number" placeholder="Enter kWh">
+      </p>
+      <p>
+        Cost per kWh:
+        <input id="c" type="number" placeholder="Enter rate">
+      </p>
+      <button type="submit">Calculate</button>
+    </form>
+
+    <p id="res">Result:</p>
+
+    <script>
+      function calculateBill() {
+       
+        const power = parseFloat(document.getElementById('p').value);
+        const rate = parseFloat(document.getElementById('c').value);
+
+        
+        if (isNaN(power) || isNaN(rate) || power < 0 || rate < 0) {
+          document.getElementById('res').innerText = '⚠️ Please enter valid numbers.';
+          return;
+        }
+
+        
+        const result = power * rate;
+
+     
+        document.getElementById('res').innerText = 'Result: ₱' + result.toFixed(2);
+      }
+    </script>
+  </body>
+</html>
